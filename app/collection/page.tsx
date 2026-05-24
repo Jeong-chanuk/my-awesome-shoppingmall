@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useMemo } from 'react'
+import { useState, useMemo, Suspense } from 'react'
 import Link from 'next/link'
 import { Search, ChevronLeft, Filter, X } from 'lucide-react'
 import { Input } from '@/components/ui/input'
@@ -25,7 +25,7 @@ const CATEGORIES = [
   '가방'
 ]
 
-export default function CollectionPage() {
+function CollectionPageContent() {
   const searchParams = useSearchParams()
   const slug = searchParams.get('collection') || 'spring-summer-2026'
 
@@ -244,5 +244,13 @@ export default function CollectionPage() {
         </div>
       </div>
     </div>
+  )
+}
+
+export default function CollectionPage() {
+  return (
+    <Suspense fallback={<div>로딩 중...</div>}>
+      <CollectionPageContent />
+    </Suspense>
   )
 }
